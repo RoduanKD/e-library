@@ -1,0 +1,6 @@
+grumphp:
+  stop_on_failure: true
+
+  tasks:
+    composer_script:
+      script: pre-commit
