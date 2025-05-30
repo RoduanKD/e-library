@@ -5,8 +5,10 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BookResource\Pages\CreateBook;
 use App\Filament\Resources\BookResource\Pages\EditBook;
 use App\Filament\Resources\BookResource\Pages\ListBooks;
+use App\Models\Author;
 use App\Models\Book;
 use Filament\Forms\Components\Placeholder;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -16,6 +18,7 @@ use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class BookResource extends Resource
 {
@@ -37,15 +40,17 @@ class BookResource extends Resource
 
                 TextInput::make('price')
                     ->required()
-                    ->numeric(),
+                    ->numeric()
+                    ->prefix('$'),
 
-                TextInput::make('publisher_id')
-                    ->required()
-                    ->integer(),
+                Select::make('publisher_id')
+                    ->relationship('publisher', 'name')
+                    ->required(),
 
-                TextInput::make('author_id')
-                    ->required()
-                    ->integer(),
+                Select::make('author_id')
+                    ->relationship('author', 'id', fn (Builder $query) => $query->select(['id', 'first_name', 'last_name']))
+                    ->getOptionLabelFromRecordUsing(fn (Author $author) => $author->name)
+                    ->required(),
 
                 Placeholder::make('created_at')
                     ->columnStart(1)
@@ -63,16 +68,32 @@ class BookResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title')
-                    ->searchable()
+                    ->searchable(),
+
+                TextColumn::make('category')
+                    ->searchable(),
+
+                TextColumn::make('price')
+                    ->money()
                     ->sortable(),
 
-                TextColumn::make('category'),
+                TextColumn::make('publisher.name')
+                    ->numeric()
+                    ->sortable(),
 
-                TextColumn::make('price'),
+                TextColumn::make('author.first_name')
+                    ->numeric()
+                    ->sortable(),
 
-                TextColumn::make('publisher_id'),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('author_id'),
+                TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 //
@@ -86,6 +107,13 @@ class BookResource extends Resource
                     DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
     }
 
     public static function getPages(): array
