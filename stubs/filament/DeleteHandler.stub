@@ -8,17 +8,21 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Rupadana\ApiService\Http\Handlers;
 
-class DeleteHandler extends Handlers {
-    public static string $uri = '/{id}';
+class DeleteHandler extends Handlers
+{
+    public static ?string $uri = '/{id}';
     /** @var ?class-string<{{ resourceClass }}> */
-    public static string $resource = {{ resourceClass }}::class;
+    public static ?string $resource = {{ resourceClass }}::class;
 
-    public static function getMethod()
+    public static function getMethod(): string
     {
         return Handlers::DELETE;
     }
 
-    public static function getModel() {
+    public static function getModel(): string
+    {
+        assert(static::$resource !== null);
+
         return static::$resource::getModel();
     }
 

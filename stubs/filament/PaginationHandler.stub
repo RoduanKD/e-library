@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Rupadana\ApiService\Http\Handlers;
 use {{ resource }};
+use App\Models\{{ model }};
 use {{ transformerClass }};
 use Spatie\QueryBuilder\QueryBuilder;
 
-class PaginationHandler extends Handlers {
+class PaginationHandler extends Handlers
+{
     public static ?string $uri = '/';
     public static ?string $resource = {{ resourceClass }}::class;
 
@@ -19,7 +21,7 @@ class PaginationHandler extends Handlers {
      */
     public function handler(): AnonymousResourceCollection
     {
-        /** @var Builder<{{ model}}> $query */
+        /** @var Builder<{{ model }}> $query */
         $query = static::getEloquentQuery();
 
         $query = QueryBuilder::for($query)

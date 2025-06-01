@@ -3,11 +3,13 @@
 namespace {{ handlersNamespace }};
 
 use {{ resource }};
+use App\Models\{{ model }};
 use {{ resource }}\Api\Requests\Update{{ model }}Request;
 use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 
-class UpdateHandler extends Handlers {
+class UpdateHandler extends Handlers
+{
     public static ?string $uri = '/{id}';
     /** @var ?class-string<{{ resourceClass }}> */
     public static ?string $resource = {{ resourceClass }}::class;

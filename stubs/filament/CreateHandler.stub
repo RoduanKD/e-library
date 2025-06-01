@@ -2,11 +2,13 @@
 namespace {{ handlersNamespace }};
 
 use {{ resource }};
+use App\Models\{{ model }};
 use {{ resource }}\Api\Requests\Create{{ model }}Request;
 use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 
-class CreateHandler extends Handlers {
+class CreateHandler extends Handlers
+{
     public static ?string $uri = '/';
     /** @var ?class-string<{{ resourceClass }}> */
     public static ?string $resource = {{ resourceClass }}::class;

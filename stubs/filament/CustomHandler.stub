@@ -2,10 +2,12 @@
 namespace {{ handlersNamespace }};
 
 use {{ resource }};
+use App\Models\{{ model }};
 use Illuminate\Http\Request;
 use Rupadana\ApiService\Http\Handlers;
 
-class {{ handlerClass }} extends Handlers {
+class {{ handlerClass }} extends Handlers
+{
     public static ?string $uri = '/';
     /** @var ?class-string<{{ resourceClass }}> */
     public static ?string $resource = {{ resourceClass }}::class;

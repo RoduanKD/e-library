@@ -6,14 +6,16 @@ use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\SettingResource;
 use {{ resource }};
+use App\Models\{{ model }};
 use {{ transformerClass }};
+use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class DetailHandler extends Handlers
 {
     public static ?string $uri = '/{id}';
-    /** @var ?class-string<{{ $resource }}>  */
+    /** @var ?class-string<{{ resourceClass }}> */
     public static ?string $resource = {{ resourceClass }}::class;
 
 
@@ -24,7 +26,7 @@ class DetailHandler extends Handlers
     {
         $id = $request->route('id');
 
-        /** @var Builder<{{ model}}> $query */
+        /** @var Builder<{{ model }}> $query */
         $query = static::getEloquentQuery();
 
         /** @var string $key */
