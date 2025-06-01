@@ -1,0 +1,22 @@
+<?php
+
+namespace {{ namespace }};
+
+use {{ resource }};
+use Illuminate\Routing\Router;
+use Rupadana\ApiService\ApiService;
+
+class {{ apiServiceClass }} extends ApiService
+{
+    protected static ?string $resource = {{ resourceClass }}::class;
+
+    /**
+     * @return class-string[]
+     */
+    public static function handlers() : array
+    {
+        return [
+            {{ handlers }}
+        ];
+    }
+}

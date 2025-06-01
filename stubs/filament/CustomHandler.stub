@@ -1,0 +1,38 @@
+<?php
+namespace {{ handlersNamespace }};
+
+use {{ resource }};
+use Illuminate\Http\Request;
+use Rupadana\ApiService\Http\Handlers;
+
+class {{ handlerClass }} extends Handlers {
+    public static ?string $uri = '/';
+    /** @var ?class-string<{{ resourceClass }}> */
+    public static ?string $resource = {{ resourceClass }}::class;
+
+    public static function getMethod(): string
+    {
+        return Handlers::POST;
+    }
+
+    public static function getModel(): string
+    {
+        assert(static::$resource !== null);
+
+        return static::$resource::getModel();
+    }
+
+    public function handler(Request $request)
+    {
+        /** @var class-string<{{ model }}> $modelClass */
+        $modelClass = static::getModel();
+
+        $model = new ($modelClass);
+
+        $model->fill($request->validated());
+
+        $model->save();
+
+        return static::sendSuccessResponse($model, 'Successfully Create Resource');
+    }
+}
