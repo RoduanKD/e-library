@@ -4,10 +4,12 @@ namespace {{ handlersNamespace }};
 
 use {{ resource }};
 use App\Models\{{ model }};
+use Dedoc\Scramble\Attributes\Group;
 use {{ resource }}\Api\Requests\Update{{ model }}Request;
 use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 
+#[Group('{{ model }}s')]
 class UpdateHandler extends Handlers
 {
     public static ?string $uri = '/{id}';

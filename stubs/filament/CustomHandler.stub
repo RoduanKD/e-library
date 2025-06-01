@@ -3,9 +3,11 @@ namespace {{ handlersNamespace }};
 
 use {{ resource }};
 use App\Models\{{ model }};
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\Request;
 use Rupadana\ApiService\Http\Handlers;
 
+#[Group('{{ model }}s')]
 class {{ handlerClass }} extends Handlers
 {
     public static ?string $uri = '/';

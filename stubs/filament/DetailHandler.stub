@@ -7,11 +7,13 @@ use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\SettingResource;
 use {{ resource }};
 use App\Models\{{ model }};
+use Dedoc\Scramble\Attributes\Group;
 use {{ transformerClass }};
 use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 use Spatie\QueryBuilder\QueryBuilder;
 
+#[Group('{{ model }}s')]
 class DetailHandler extends Handlers
 {
     public static ?string $uri = '/{id}';
