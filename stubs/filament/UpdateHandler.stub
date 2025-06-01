@@ -1,0 +1,50 @@
+<?php
+
+namespace {{ handlersNamespace }};
+
+use {{ resource }};
+use {{ resource }}\Api\Requests\Update{{ model }}Request;
+use Illuminate\Http\JsonResponse;
+use Rupadana\ApiService\Http\Handlers;
+
+class UpdateHandler extends Handlers {
+    public static ?string $uri = '/{id}';
+    /** @var ?class-string<{{ resourceClass }}> */
+    public static ?string $resource = {{ resourceClass }}::class;
+
+    public static function getMethod(): string
+    {
+        return Handlers::PUT;
+    }
+
+    public static function getModel(): string
+    {
+        assert(static::$resource !== null);
+
+        return static::$resource::getModel();
+    }
+
+
+    /**
+     * Update {{ model }}
+     */
+    public function handler(Update{{ model }}Request $request): JsonResponse
+    {
+        $id = $request->route('id');
+
+        /** @var class-string<{{ model }}> $modelClass */
+        $modelClass = static::getModel();
+
+        $model = $modelClass::find($id);
+
+        if (! $model) {
+            return static::sendNotFoundResponse();
+        }
+
+        $model->fill($request->validated());
+
+        $model->save();
+
+        return static::sendSuccessResponse($model, 'Successfully Update Resource');
+    }
+}
