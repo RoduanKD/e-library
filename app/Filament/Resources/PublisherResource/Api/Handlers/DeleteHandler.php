@@ -4,10 +4,12 @@ namespace App\Filament\Resources\PublisherResource\Api\Handlers;
 
 use App\Filament\Resources\PublisherResource;
 use App\Models\Publisher;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Rupadana\ApiService\Http\Handlers;
 
+#[Group('Publishers')]
 class DeleteHandler extends Handlers
 {
     public static ?string $uri = '/{id}';

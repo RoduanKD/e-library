@@ -5,9 +5,11 @@ namespace App\Filament\Resources\PublisherResource\Api\Handlers;
 use App\Filament\Resources\PublisherResource;
 use App\Filament\Resources\PublisherResource\Api\Requests\UpdatePublisherRequest;
 use App\Models\Publisher;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 
+#[Group('Publishers')]
 class UpdateHandler extends Handlers
 {
     public static ?string $uri = '/{id}';
