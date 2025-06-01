@@ -1,0 +1,40 @@
+<?php
+namespace {{ handlersNamespace }};
+
+use {{ resource }};
+use {{ resource }}\Api\Requests\Create{{ model }}Request;
+use Illuminate\Http\JsonResponse;
+use Rupadana\ApiService\Http\Handlers;
+
+class CreateHandler extends Handlers {
+    public static ?string | null $uri = '/';
+    /** @var ?class-string<{{ resourceClass }}> */
+    public static ?string | null $resource = {{ resourceClass }}::class;
+
+    public static function getMethod(): string
+    {
+        return Handlers::POST;
+    }
+
+    public static function getModel(): string
+    {
+        assert(static::$resource !== null);
+
+        return static::$resource::getModel();
+    }
+
+    /**
+     * Create {{ model }}
+     */
+    public function handler(Create{{ model }}Request $request): JsonResponse
+    {
+        /** @var {{ model }} $model */
+        $model = new (static::getModel());
+
+        $model->fill($request->validated());
+
+        $model->save();
+
+        return static::sendSuccessResponse($model, 'Successfully Create Resource');
+    }
+}
