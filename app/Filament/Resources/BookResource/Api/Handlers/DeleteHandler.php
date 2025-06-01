@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Filament\Resources\BookResource\Api\Handlers;
+
+use App\Filament\Resources\BookResource;
+use App\Models\Book;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Rupadana\ApiService\Http\Handlers;
+
+class DeleteHandler extends Handlers
+{
+    public static ?string $uri = '/{id}';
+    /** @var ?class-string<BookResource> */
+    public static ?string $resource = BookResource::class;
+
+    public static function getMethod(): string
+    {
+        return Handlers::DELETE;
+    }
+
+    public static function getModel(): string
+    {
+        assert(static::$resource !== null);
+
+        return static::$resource::getModel();
+    }
+
+    /**
+     * Delete Book
+     */
+    public function handler(Request $request): JsonResponse
+    {
+        $id = $request->route('id');
+
+        /** @var class-string<Book> $modelClass */
+        $modelClass = static::getModel();
+
+        $model = $modelClass::find($id);
+
+        if (! $model) {
+            return static::sendNotFoundResponse();
+        }
+
+        $model->delete();
+
+        return static::sendSuccessResponse($model, 'Successfully Delete Resource');
+    }
+}
