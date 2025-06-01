@@ -1,0 +1,35 @@
+<?php
+
+namespace {{ handlersNamespace }};
+
+use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Rupadana\ApiService\Http\Handlers;
+use {{ resource }};
+use {{ transformerClass }};
+use Spatie\QueryBuilder\QueryBuilder;
+
+class PaginationHandler extends Handlers {
+    public static ?string $uri = '/';
+    public static ?string $resource = {{ resourceClass }}::class;
+
+    /**
+     * List of {{ model }}
+     */
+    public function handler(): AnonymousResourceCollection
+    {
+        /** @var Builder<{{ model}}> $query */
+        $query = static::getEloquentQuery();
+
+        $query = QueryBuilder::for($query)
+            ->allowedFields($this->getAllowedFields())
+            ->allowedSorts($this->getAllowedSorts())
+            ->allowedFilters($this->getAllowedFilters())
+            ->allowedIncludes($this->getAllowedIncludes())
+            ->paginate((int) request()->query('per_page'))
+            ->appends(request()->query());
+
+        return {{ transformer }}::collection($query);
+    }
+}
