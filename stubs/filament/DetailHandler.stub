@@ -22,7 +22,7 @@ class DetailHandler extends Handlers
     /**
      * Show {{ model }}
      */
-    public function handler(Request $request): BookTransformer|JsonResponse
+    public function handler(Request $request): {{ transformer }}|JsonResponse
     {
         $id = $request->route('id');
 
