@@ -5,9 +5,11 @@ namespace App\Filament\Resources\BookResource\Api\Handlers;
 use App\Filament\Resources\BookResource;
 use App\Filament\Resources\BookResource\Api\Requests\CreateBookRequest;
 use App\Models\Book;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;
 use Rupadana\ApiService\Http\Handlers;
 
+#[Group('Books')]
 class CreateHandler extends Handlers
 {
     public static ?string $uri = '/';

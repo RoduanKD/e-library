@@ -4,10 +4,12 @@ namespace App\Filament\Resources\BookResource\Api\Handlers;
 
 use App\Filament\Resources\BookResource;
 use App\Models\Book;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Rupadana\ApiService\Http\Handlers;
 
+#[Group('Books')]
 class DeleteHandler extends Handlers
 {
     public static ?string $uri = '/{id}';
