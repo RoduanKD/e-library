@@ -1,0 +1,42 @@
+<?php
+
+namespace {{ handlersNamespace }};
+
+use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\SettingResource;
+use {{ resource }};
+use {{ transformerClass }};
+use Rupadana\ApiService\Http\Handlers;
+use Spatie\QueryBuilder\QueryBuilder;
+
+class DetailHandler extends Handlers
+{
+    public static ?string $uri = '/{id}';
+    /** @var ?class-string<{{ $resource }}>  */
+    public static ?string $resource = {{ resourceClass }}::class;
+
+
+    /**
+     * Show {{ model }}
+     */
+    public function handler(Request $request): BookTransformer|JsonResponse
+    {
+        $id = $request->route('id');
+
+        /** @var Builder<{{ model}}> $query */
+        $query = static::getEloquentQuery();
+
+        /** @var string $key */
+        $key = static::getKeyName();
+
+        $query = QueryBuilder::for(
+            $query->where($key, $id)
+        )
+            ->first();
+
+        if (!$query) return static::sendNotFoundResponse();
+
+        return new {{ transformer }}($query);
+    }
+}
