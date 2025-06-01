@@ -5,11 +5,13 @@ namespace App\Filament\Resources\AuthorResource\Api\Handlers;
 use App\Filament\Resources\AuthorResource;
 use App\Filament\Resources\AuthorResource\Api\Transformers\AuthorTransformer;
 use App\Models\Author;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Rupadana\ApiService\Http\Handlers;
 use Spatie\QueryBuilder\QueryBuilder;
 
+#[Group('Authors')]
 class PaginationHandler extends Handlers
 {
     public static ?string $uri = '/';
