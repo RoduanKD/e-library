@@ -17,7 +17,7 @@ class BookFactory extends Factory
         return [
             'title' => $this->faker->word(),
             'category' => $this->faker->word(),
-            'price' => $this->faker->randomFloat(),
+            'price' => $this->faker->randomFloat(2, 1, 500),
             'publisher_id' => Publisher::factory(),
             'author_id' => Author::factory(),
         ];
