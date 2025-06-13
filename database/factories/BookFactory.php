@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\BookCategory;
 use App\Models\Author;
 use App\Models\Book;
 use App\Models\Publisher;
@@ -15,8 +16,8 @@ class BookFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->word(),
-            'category' => $this->faker->word(),
+            'title' => $this->faker->sentence(),
+            'category' => BookCategory::random()->value,
             'price' => $this->faker->randomFloat(2, 1, 500),
             'publisher_id' => Publisher::factory(),
             'author_id' => Author::factory(),
