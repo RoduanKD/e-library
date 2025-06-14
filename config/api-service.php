@@ -26,5 +26,5 @@ return [
         'email' => 'required|email',
         'password' => 'required',
     ],
-    'use-spatie-permission-middleware' => true,
+    'use-spatie-permission-middleware' => false,
 ];
