@@ -6,3 +6,5 @@ parameters:
         - app/
         - tests/
     level: max
+    excludePaths:
+        - database/migrations/2025_06_14_043239_create_permission_tables.php
