@@ -6,11 +6,20 @@ use Database\Factories\BookFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Rupadana\ApiService\Contracts\HasAllowedFilters;
 
-class Book extends Model
+class Book extends Model implements HasAllowedFilters
 {
     /** @use HasFactory<BookFactory> */
     use HasFactory;
+
+    /**
+     * @return string[]
+     */
+    public static function getAllowedFilters(): array
+    {
+        return ['title'];
+    }
 
     /**
      * @return BelongsTo<Author, $this>
