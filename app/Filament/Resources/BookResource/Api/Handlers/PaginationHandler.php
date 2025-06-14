@@ -30,6 +30,7 @@ class PaginationHandler extends Handlers
             ->allowedSorts($this->getAllowedSorts())
             ->allowedFilters($this->getAllowedFilters())
             ->allowedIncludes($this->getAllowedIncludes())
+            ->with(['author:id,first_name,last_name,country', 'publisher:id,name'])
             ->paginate((int) request()->query('per_page'))
             ->appends(request()->query());
 
