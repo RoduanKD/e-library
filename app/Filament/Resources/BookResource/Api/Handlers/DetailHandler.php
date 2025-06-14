@@ -35,6 +35,7 @@ class DetailHandler extends Handlers
         $query = QueryBuilder::for(
             $query->where($key, $id)
         )
+            ->with(['author', 'publisher'])
             ->first();
 
         if (! $query) {

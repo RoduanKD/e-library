@@ -29,6 +29,18 @@ class UpdateHandler extends Handlers
     }
 
     /**
+     * @return string[]
+     */
+    public static function getRouteMiddleware(): array
+    {
+        /** @var string[] $middlewares */
+        $middlewares = parent::getRouteMiddleware();
+        $middlewares[] = 'role:super_admin';
+
+        return $middlewares;
+    }
+
+    /**
      * Update Author
      */
     public function handler(UpdateAuthorRequest $request): JsonResponse

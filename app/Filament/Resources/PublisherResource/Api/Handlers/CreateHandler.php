@@ -29,6 +29,18 @@ class CreateHandler extends Handlers
     }
 
     /**
+     * @return string[]
+     */
+    public static function getRouteMiddleware(): array
+    {
+        /** @var string[] $middlewares */
+        $middlewares = parent::getRouteMiddleware();
+        $middlewares[] = 'role:super_admin';
+
+        return $middlewares;
+    }
+
+    /**
      * Create Publisher
      */
     public function handler(CreatePublisherRequest $request): JsonResponse

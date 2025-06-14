@@ -29,6 +29,18 @@ class DeleteHandler extends Handlers
     }
 
     /**
+     * @return string[]
+     */
+    public static function getRouteMiddleware(): array
+    {
+        /** @var string[] $middlewares */
+        $middlewares = parent::getRouteMiddleware();
+        $middlewares[] = 'role:super_admin';
+
+        return $middlewares;
+    }
+
+    /**
      * Delete Book
      */
     public function handler(Request $request): JsonResponse
