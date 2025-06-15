@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Rupadana\ApiService\Contracts\HasAllowedFilters;
+use Spatie\QueryBuilder\AllowedFilter;
 
 class Book extends Model implements HasAllowedFilters
 {
@@ -14,11 +15,15 @@ class Book extends Model implements HasAllowedFilters
     use HasFactory;
 
     /**
-     * @return string[]
+     * @return (string|AllowedFilter)[]
      */
     public static function getAllowedFilters(): array
     {
-        return ['title'];
+        return [
+            'title',
+            AllowedFilter::exact('author_id'),
+            AllowedFilter::exact('publisher_id'),
+        ];
     }
 
     /**
