@@ -1,0 +1,12 @@
+deploy-live:
+  only:
+    - main
+  stage: deploy
+  script:
+    - SANITIZED_CI_PROJECT_NAME=$(echo "$CI_PROJECT_NAME" | sed -E 's/[^a-zA-Z0-9-]+/-/g' | sed -E 's/^-+|-+$//g' | sed -E 's/--+/-/g' | tr '[:upper:]' '[:lower:]')
+    - docker exec $SANITIZED_CI_PROJECT_NAME git reset --hard HEAD
+    - docker exec $SANITIZED_CI_PROJECT_NAME git pull origin main
+    - docker exec $SANITIZED_CI_PROJECT_NAME composer install --no-dev --optimize-autoloader
+    - docker exec $SANITIZED_CI_PROJECT_NAME php artisan migrate --force
+    - docker exec $SANITIZED_CI_PROJECT_NAME php artisan optimize
+    - docker exec $SANITIZED_CI_PROJECT_NAME chown -R www-data:995 .
