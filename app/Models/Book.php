@@ -41,4 +41,11 @@ class Book extends Model implements HasAllowedFilters
     {
         return $this->belongsTo(Publisher::class);
     }
+
+    protected function casts(): array
+    {
+        return [
+            'price' => 'double',
+        ];
+    }
 }
